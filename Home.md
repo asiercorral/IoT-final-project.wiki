@@ -15,6 +15,7 @@ people decide how to act. No automatic watering.
 ## Pages of this wiki
 - [[Architecture and code structure]]
 - [[Hardware and wiring]]
+- Setup, boot and demo guide: [run.md](https://github.com/asiercorral/IoT-final-project/blob/main/run.md)
 
 ## Run the web part
 From the repository root:
