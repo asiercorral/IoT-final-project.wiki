@@ -41,10 +41,19 @@ Measured on 2026-11-15 (median mV, data in `docs/calibration/`):
 | Normal | All good | 2 cells |
 | Check | Check the plant | 5 cells |
 | Attention | Plant needs help | 10 cells |
-| Fault | Sensor problem | Tell the teacher |
+| Fault | Sensor problem | full bar, blinking (0.5 s on, 0.5 s off) |
 | No state | No plant state | Tell the teacher |
 
-Missing data is never shown as "All good". The printed legend is `docs/led-legend.pdf`.
+A fault (a sensor unplugged or giving impossible values, or no recent reading)
+is the only screen that moves, so it stands out from the three steady
+patterns. Missing data is never shown as "All good". The printed legend is
+`docs/led-legend.pdf`.
+
+## Checking the wiring
+Enable I2C on the Pi (`sudo raspi-config`, Interface Options, I2C), then run
+`i2cdetect -y 1`: it must show `08` (the ADC on the Base HAT) and `3e` (the LCD).
+`python -m plantpulse.sensors` prints one reading of the four sensors.
+Full setup guide: `run.md` at the repository root.
 
 ## Power, protection and outdoor use
 TO FILL: how the Pi is powered, how it is protected from rain and sun, and what
