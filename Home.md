@@ -27,10 +27,7 @@ From the repository root:
 Then open http://127.0.0.1:5000/. On the Pi, use `hostname -I` to find the
 address and open `http://<pi-address>:5000/` from a laptop on the same network.
 
-More: [web README]
-(https://github.com/asiercorral/IoT-final-
-project/blob/main/web/README.md) and the REST API 
-description in `docs/openapi.yaml`.
+More: [web README](https://github.com/asiercorral/IoT-final-project/blob/main/web/README.md) and the REST API description in [docs/openapi.yaml](https://github.com/asiercorral/IoT-final-project/blob/main/docs/openapi.yaml).
 
 ## Project management
 Developed with SCRUM on GitHub: issues for every task, one branch and one
