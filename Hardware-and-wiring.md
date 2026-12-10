@@ -4,16 +4,14 @@ All pin and address values below are the defaults in `plantpulse/config.py`
 and can be overridden with `PLANTPULSE_*` environment variables.
 
 ## Components
-| Part | Role | Connection |
-| --- | --- | --- |
-| Raspberry Pi 5 | Runs every program | - |
-| Grove Base HAT | Analog-to-digital converter and Grove ports | I2C, address `0x08` |
-| Soil moisture sensor | Soil probe voltage (mV), converted to a percentage by calibration | HAT analog port A0 (ADC channel 0) |
-| Light sensor | Relative light level, 0 to 100 % | HAT analog port A2 (ADC channel 2) |
-| Temperature and humidity sensor | Air temperature and relative humidity | DHT11 on digital port D5 (a DHT20 on I2C is supported with `PLANTPULSE_DHT_TYPE=20`) |
-| Grove 16x2 LCD (white on blue) | Shows the plant state | Any I2C port, address `0x3E` |
-
-TO FILL: exact sensor models, and a photo of the finished wiring.
+| Part | Model | Role | Connection |
+| --- | --- | --- | --- |
+| Raspberry Pi 5 | Raspberry Pi 5 | Runs every program | - |
+| Interface board | Grove Base HAT for Raspberry Pi | Analog-to-digital converter and Grove ports | I2C, address `0x08` |
+| Soil moisture sensor | Grove Moisture Sensor | Soil probe voltage (mV), converted to a percentage by calibration | HAT analog port A0 (ADC channel 0) |
+| Light sensor | Grove Light Sensor v1.2 | Relative light level, 0 to 100 % | HAT analog port A2 (ADC channel 2) |
+| Temperature and humidity sensor | Grove Temperature and Humidity Sensor (DHT11) | Air temperature and relative humidity | Digital port D5 (a DHT20 on I2C is supported with `PLANTPULSE_DHT_TYPE=20`) |
+| Display | Grove LCD Display (blue and white), 16x2 | Shows the plant state | Any I2C port, address `0x3E` |
 
 ## Readings and validation
 Read every 5 minutes. Each value must be a number inside its physical range,
@@ -56,5 +54,13 @@ Enable I2C on the Pi (`sudo raspi-config`, Interface Options, I2C), then run
 Full setup guide: `run.md` at the repository root.
 
 ## Power, protection and outdoor use
-TO FILL: how the Pi is powered, how it is protected from rain and sun, and what
-would change for a scalable outdoor version (battery or solar, LoRaWAN or NB-IoT).
+The challenge proposal plans mains power through the official 27 W USB-C
+supply for the Raspberry Pi 5, with the cable protected from water and
+accidental pulling.
+
+For a permanent outdoor installation, the challenge proposal (sections 6.2 and
+6.3) describes an IP65 enclosure with sealed cable glands, a ventilated shield
+for the air sensor, and, for gardens without mains power or Wi-Fi, low-power
+nodes with a rechargeable battery and a solar panel sending data over LoRaWAN
+to a gateway. These are design proposals for a scalable version, not part of
+the prototype.
